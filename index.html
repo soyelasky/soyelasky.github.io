@@ -4,13 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Soyela Sky — Digital Creative</title>
+<meta name="description" content="Soyela Sky — digital creative: website design, social media, video editing, brand identity. Remote. Available globally.">
+<meta property="og:title" content="Soyela Sky — Digital Creative">
+<meta property="og:description" content="Beautiful brands built for the digital world — website design, social media, video editing and more.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<!-- Accessibility: Skip link -->
+<a class="skip-link" href="#main">Skip to content</a>
+
 <!-- NAV -->
-<nav id="nav">
+<nav id="nav" role="navigation" aria-label="Primary navigation">
   <div class="nav-logo">Soyela <span>Sky</span></div>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
@@ -21,6 +28,8 @@
   </ul>
   <a href="#contact" class="nav-cta">Get a quote ✨</a>
 </nav>
+
+<main id="main">
 
 <!-- HERO -->
 <section class="hero" id="home">
@@ -37,14 +46,14 @@
     </div>
   </div>
   <div class="hero-right">
-    <div class="hero-img-frame">
+    <div class="hero-img-frame" aria-hidden="true">
       <div class="hero-img-placeholder">
         <div class="circle"></div>
         <p>Your photo here</p>
       </div>
     </div>
-    <div class="hero-tag tag-1"><span class="dot dot-teal"></span>Available for projects</div>
-    <div class="hero-tag tag-2"><span class="dot dot-coral"></span>Working online globally</div>
+    <div class="hero-tag tag-1"><span class="dot dot-teal" aria-hidden="true"></span>Available for projects</div>
+    <div class="hero-tag tag-2"><span class="dot dot-coral" aria-hidden="true"></span>Working online globally</div>
   </div>
 </section>
 
@@ -76,12 +85,12 @@
 <section class="pricing fade-in" id="pricing">
   <p class="section-eyebrow">Pricing</p>
   <h2 class="section-title">Transparent <em>starting prices</em></h2>
-  <div class="pricing-tabs">
-    <button class="tab-btn active" onclick="showTab('social')">Social Media</button>
-    <button class="tab-btn" onclick="showTab('websites')">Websites</button>
-    <button class="tab-btn" onclick="showTab('video')">Video Editing</button>
-    <button class="tab-btn" onclick="showTab('design')">Graphic Design</button>
-    <button class="tab-btn" onclick="showTab('addons')">Add-ons</button>
+  <div class="pricing-tabs" role="tablist" aria-label="Pricing tabs">
+    <button class="tab-btn active" onclick="showTab(event,'social')" role="tab" aria-selected="true">Social Media</button>
+    <button class="tab-btn" onclick="showTab(event,'websites')" role="tab">Websites</button>
+    <button class="tab-btn" onclick="showTab(event,'video')" role="tab">Video Editing</button>
+    <button class="tab-btn" onclick="showTab(event,'design')" role="tab">Graphic Design</button>
+    <button class="tab-btn" onclick="showTab(event,'addons')" role="tab">Add-ons</button>
   </div>
 
   <!-- SOCIAL -->
@@ -265,188 +274,3 @@
       </div>
       <div class="pricing-card">
         <p class="pkg-name">Course / Retreat Pack</p><p class="pkg-sub">Workbook, slides and more</p>
-        <p class="pkg-price">$900</p><p class="pkg-was">Starting from</p>
-        <div class="pkg-includes">
-          <div class="pkg-include-item"><span class="check">✓</span>Workbook + slides</div>
-          <div class="pkg-include-item"><span class="check">✓</span>Branded throughout</div>
-          <div class="pkg-include-item"><span class="check">✓</span>Print + digital ready</div>
-          <div class="pkg-include-item"><span class="check">✓</span>2 revision rounds</div>
-          <div class="pkg-include-item"><span class="check">✓</span>~12 hrs</div>
-        </div>
-        <button class="pkg-cta" onclick="scrollToContact('Course / Retreat Design Pack')">Get started</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADDONS -->
-  <div class="tab-panel" id="tab-addons">
-    <div class="addons-grid">
-      <div class="addon-item"><span>Website maintenance</span><span class="addon-price">from $150/mo</span></div>
-      <div class="addon-item"><span>Extra revision round</span><span class="addon-price">$75</span></div>
-      <div class="addon-item"><span>Rush turnaround</span><span class="addon-price">+25%</span></div>
-      <div class="addon-item"><span>Flyer / single graphic</span><span class="addon-price">from $75</span></div>
-      <div class="addon-item"><span>Email marketing setup</span><span class="addon-price">from $300</span></div>
-      <div class="addon-item"><span>Photography editing</span><span class="addon-price">from $75</span></div>
-      <div class="addon-item"><span>Pinterest management</span><span class="addon-price">from $300/mo</span></div>
-      <div class="addon-item"><span>Google Business Profile setup</span><span class="addon-price">from $150</span></div>
-      <div class="addon-item"><span>Canva template creation</span><span class="addon-price">from $200</span></div>
-      <div class="addon-item"><span>Link in bio setup</span><span class="addon-price">from $75</span></div>
-      <div class="addon-item"><span>Copywriting / bios</span><span class="addon-price">from $150</span></div>
-      <div class="addon-item"><span>Podcast editing</span><span class="addon-price">from $100/ep</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- BUNDLES -->
-<section class="bundles fade-in" id="bundles">
-  <p class="section-eyebrow">Bundle Packages</p>
-  <h2 class="section-title">Save 15% with a <em>bundle</em></h2>
-  <p class="bundles-intro">Combine services and save 15% compared to booking separately. Perfect if you need more than one thing done.</p>
-  <div class="bundles-grid">
-    <div class="bundle-card">
-      <div class="bundle-badges"><span class="badge-save">Save ~$373 + $90/mo</span></div>
-      <p class="bundle-name">Starter Bundle</p>
-      <p class="bundle-sub">Perfect for new businesses ready to launch</p>
-      <p class="bundle-price">$2,102 <span class="bundle-price-mo">+ $510/mo</span></p>
-      <p class="bundle-was">Was $2,475 + $600/mo</p>
-      <div class="bundle-includes">
-        <div class="bundle-item"><span class="check">✓</span>Landing page website</div>
-        <div class="bundle-item"><span class="check">✓</span>Logo & brand identity</div>
-        <div class="bundle-item"><span class="check">✓</span>Starter social media (1 platform, 3x/week)</div>
-        <div class="bundle-item"><span class="check">✓</span>3 reels per month</div>
-      </div>
-      <p class="bundle-note">Upfront: $2,102 | Then $510/month</p>
-      <button class="pkg-cta" style="margin-top:20px;" onclick="scrollToContact('Starter Bundle')">Get this bundle</button>
-    </div>
-    <div class="bundle-card featured">
-      <div class="bundle-badges"><span class="badge-pop">Most popular</span><span class="badge-save">Save ~$637</span></div>
-      <p class="bundle-name">Growth Bundle</p>
-      <p class="bundle-sub">For businesses ready to scale online</p>
-      <p class="bundle-price">$2,826 <span class="bundle-price-mo">+ $1,020/mo</span></p>
-      <p class="bundle-was">Was $3,325 + $1,200/mo</p>
-      <div class="bundle-includes">
-        <div class="bundle-item"><span class="check">✓</span>Business website (up to 5 pages)</div>
-        <div class="bundle-item"><span class="check">✓</span>Logo & brand identity</div>
-        <div class="bundle-item"><span class="check">✓</span>Booklet or brochure design</div>
-        <div class="bundle-item"><span class="check">✓</span>Growth social media (3 platforms, 5x/week)</div>
-        <div class="bundle-item"><span class="check">✓</span>4 reels per month</div>
-        <div class="bundle-item"><span class="check">✓</span>Monthly performance report</div>
-      </div>
-      <p class="bundle-note">Upfront: $2,826 | Then $1,020/month</p>
-      <button class="pkg-cta featured-cta" style="margin-top:20px;" onclick="scrollToContact('Growth Bundle')">Get this bundle</button>
-    </div>
-    <div class="bundle-card">
-      <div class="bundle-badges"><span class="badge-save">Save ~$1,185</span></div>
-      <p class="bundle-name">Full Brand Bundle</p>
-      <p class="bundle-sub">For retreats, courses & serious growth</p>
-      <p class="bundle-price">$5,036 <span class="bundle-price-mo">+ $1,785/mo</span></p>
-      <p class="bundle-was">Was $5,925 + $2,100/mo</p>
-      <div class="bundle-includes">
-        <div class="bundle-item"><span class="check">✓</span>Course or retreat website (up to 8 pages)</div>
-        <div class="bundle-item"><span class="check">✓</span>Logo & brand identity</div>
-        <div class="bundle-item"><span class="check">✓</span>Course / retreat design pack</div>
-        <div class="bundle-item"><span class="check">✓</span>Full social media (all platforms, daily)</div>
-        <div class="bundle-item"><span class="check">✓</span>8 reels or promo videos per month</div>
-        <div class="bundle-item"><span class="check">✓</span>Email marketing setup</div>
-        <div class="bundle-item"><span class="check">✓</span>Monthly strategy call + report</div>
-      </div>
-      <p class="bundle-note">Upfront: $5,036 | Then $1,785/month</p>
-      <button class="pkg-cta" style="margin-top:20px;" onclick="scrollToContact('Full Brand Bundle')">Get this bundle</button>
-    </div>
-  </div>
-  <div class="savings-bar">
-    <div class="saving-item"><p class="saving-label">Starter Bundle saving</p><p class="saving-amount">~$373 + $90/mo</p></div>
-    <div class="saving-item"><p class="saving-label">Growth Bundle saving</p><p class="saving-amount">~$499 + $180/mo</p></div>
-    <div class="saving-item"><p class="saving-label">Full Brand Bundle saving</p><p class="saving-amount">~$889 + $315/mo</p></div>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section class="portfolio fade-in" id="portfolio">
-  <div class="portfolio-header">
-    <div><p class="section-eyebrow">Portfolio</p><h2 class="section-title">Recent <em>work</em></h2></div>
-    <a href="#contact" class="btn-outline">Start your project</a>
-  </div>
-  <div class="portfolio-grid">
-    <div class="port-item p1"><span class="port-placeholder">Your work here</span><span class="port-label">Website Design</span></div>
-    <div class="port-item p2"><span class="port-placeholder">Project</span><span class="port-label">Brand Identity</span></div>
-    <div class="port-item p3"><span class="port-placeholder">Project</span><span class="port-label">Social Media</span></div>
-    <div class="port-item p4"><span class="port-placeholder">Project</span><span class="port-label">Retreat Page</span></div>
-    <div class="port-item p5"><span class="port-placeholder">Project</span><span class="port-label">Graphic Design</span></div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about fade-in" id="about">
-  <div style="position:relative;z-index:1;">
-    <p class="about-eyebrow">About Soyela</p>
-    <h2>Creative direction<br>with a <em>soul</em></h2>
-    <p>I'm a digital creative working entirely online with businesses, tour operators, wellness practitioners, retreat hosts and course creators who are ready to show up beautifully in the digital world. I take care of everything so you can get back to doing what you love.</p>
-    <a href="#contact" class="btn-sand">Let's work together</a>
-  </div>
-  <div class="about-cards">
-    <div class="about-card"><p class="about-card-num">20K+</p><p class="about-card-label">Community members in Things to Do Airlie Beach</p></div>
-    <div class="about-card"><p class="about-card-num">100%</p><p class="about-card-label">Remote — work with clients anywhere in the world</p></div>
-    <div class="about-card"><p class="about-card-num">8+</p><p class="about-card-label">Creative services all under one roof</p></div>
-    <div class="about-card"><p class="about-card-num">✨</p><p class="about-card-label">Passionate about helping your business grow</p></div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact fade-in" id="contact">
-  <p class="section-eyebrow">Get in touch</p>
-  <div class="contact-inner">
-    <div class="contact-left">
-      <h2>Ready to bring your vision to <em>life?</em></h2>
-      <p>Every project starts with a conversation. Fill in the form and I'll get back to you within 24 hours. No pressure, just a friendly chat about what your business needs. ✨</p>
-      <div class="contact-detail"><div class="icon">📩</div><span>Reply within 24 hours</span></div>
-      <div class="contact-detail"><div class="icon">🌊</div><span>Working online, available everywhere</span></div>
-      <div class="contact-detail"><div class="icon">✨</div><span>Free discovery conversation</span></div>
-    </div>
-    <div class="contact-form">
-      <div id="form-wrap">
-        <div class="form-row">
-          <div class="form-group"><label>First name</label><input type="text" id="fname" placeholder="Soyela"></div>
-          <div class="form-group"><label>Last name</label><input type="text" id="lname" placeholder="Sky"></div>
-        </div>
-        <div class="form-group"><label>Email address</label><input type="email" id="email" placeholder="hello@soyelasky.com"></div>
-        <div class="form-group"><label>Business name (optional)</label><input type="text" id="biz" placeholder="Your business"></div>
-        <div class="form-group">
-          <label>What are you interested in?</label>
-          <select id="service">
-            <option value="">Select a service or bundle</option>
-            <option>Social Media Management</option>
-            <option>Video Editing</option>
-            <option>Content Creation</option>
-            <option>Website Design</option>
-            <option>Graphic Design</option>
-            <option>Retreat & Course Pages</option>
-            <option>Logo & Brand Identity</option>
-            <option>Email Marketing</option>
-            <option>Starter Bundle</option>
-            <option>Growth Bundle</option>
-            <option>Full Brand Bundle</option>
-            <option>Something else / not sure yet</option>
-          </select>
-        </div>
-        <div class="form-group"><label>Tell me about your project</label><textarea id="message" placeholder="Tell me a little about your business and what you need help with..."></textarea></div>
-        <button class="form-submit" onclick="submitForm()">Send my enquiry ✨</button>
-      </div>
-      <div class="form-success" id="form-success">
-        <div class="big">✨</div>
-        <p style="font-weight:500;font-size:16px;margin-bottom:8px;">Thank you! I'll be in touch within 24 hours.</p>
-        <p style="font-size:13px;color:var(--muted);">Can't wait to hear more about your project.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="logo">Soyela <span>Sky</span></div>
-  <p>soyelasky.com &nbsp;|&nbsp; Digital Creative Services &nbsp;|&nbsp; Working online, globally</p>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
