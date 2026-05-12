@@ -413,7 +413,8 @@
       <div class="contact-detail"><div class="icon">✨</div><span>Free discovery conversation</span></div>
     </div>
     <div class="contact-form">
-      <form id="contact-form" onsubmit="handleSubmit(event)" novalidate>
+      <form id="contact-form" action="https://formspree.io/f/mykoozdz" method="POST" onsubmit="handleSubmit(event)" novalidate>
+        <input type="hidden" name="_subject" value="New enquiry from soyelasky.com">
         <div id="form-wrap">
           <div class="form-row">
             <div class="form-group"><label for="fname">First name</label><input type="text" id="fname" name="firstName" placeholder="Soyela" required></div>

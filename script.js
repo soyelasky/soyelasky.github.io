@@ -3,7 +3,7 @@
 // - IntersectionObserver for reveals and nav active state
 // - Robust showTab(event, id)
 // - Safe scrollToContact prefill
-// - Form handler (fetch POST to /api/contact) — replace endpoint as needed
+// - Form handler (Formspree POST) — uses FormData to Formspree endpoint
 // - Lightweight gallery lightbox supporting image / video / embed
 // =======================================================
 
@@ -123,40 +123,46 @@ function scrollToContact(service) {
   }, 550);
 }
 
-// Form submit handler — posts JSON to /api/contact (change endpoint to your server or service)
+// Form submit handler — posts FormData to Formspree endpoint (replace endpoint if needed)
 async function handleSubmit(e) {
   e.preventDefault();
   const form = e.target;
-  const data = Object.fromEntries(new FormData(form));
+  const formData = new FormData(form);
+
   // Basic validation
-  if (!data.firstName && !data.firstName) {
-    alert('Please enter your name and email.');
-    return;
-  }
-  if (!data.email) {
-    alert('Please enter an email address.');
+  if (!formData.get('firstName') || !formData.get('email') || !formData.get('projectMessage')) {
+    alert('Please enter your name, email and a short message.');
     return;
   }
 
-  // Show success quickly for UX while we attempt to send in background
+  // Show success UI immediately for better UX
   document.getElementById('form-wrap').style.display = 'none';
   document.getElementById('form-success').style.display = 'block';
 
   try {
-    // Example POST to /api/contact — replace with your real endpoint or service
-    const res = await fetch('/api/contact', {
+    const res = await fetch('https://formspree.io/f/mykoozdz', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...data, submittedAt: new Date().toISOString() })
+      headers: { 'Accept': 'application/json' },
+      body: formData
     });
+
     if (!res.ok) {
-      // Optionally show a failure state — here we fallback silently and keep the success UI
-      console.warn('Contact POST failed, status:', res.status);
+      const json = await res.json().catch(() => ({}));
+      console.warn('Formspree response not OK', json);
+      alert('There was a problem sending your message. Please try again or email iam.soyelasky@gmail.com.');
+      document.getElementById('form-success').style.display = 'none';
+      document.getElementById('form-wrap').style.display = 'block';
+      return;
     }
   } catch (err) {
-    console.warn('Contact POST error', err);
+    console.warn('Formspree error', err);
+    alert('Network error. Please check your connection and try again, or email iam.soyelasky@gmail.com.');
+    document.getElementById('form-success').style.display = 'none';
+    document.getElementById('form-wrap').style.display = 'block';
+    return;
   }
-  // Reset form after a delay (keeps the success message visible briefly)
+
+  // Reset form after showing success
   setTimeout(() => {
     form.reset();
     document.getElementById('form-wrap').style.display = 'block';
@@ -200,7 +206,6 @@ function openMedia(item) {
     content.appendChild(vid);
     vid.focus();
   } else if (type === 'embed') {
-    // for youtube/vimeo embed link — must be embed-friendly URL (iframe)
     const iframe = document.createElement('iframe');
     iframe.src = src;
     iframe.width = '100%';
@@ -220,7 +225,6 @@ function closeMediaModal() {
   const modal = document.getElementById('media-modal');
   if (!modal) return;
   const content = document.getElementById('media-content');
-  // pause any playing media
   const video = content.querySelector('video');
   if (video && !video.paused) video.pause();
   content.innerHTML = '';
