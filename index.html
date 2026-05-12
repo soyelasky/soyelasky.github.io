@@ -4,13 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Soyela Sky — Digital Creative</title>
+<meta name="description" content="Soyela Sky — digital creative: website design, social media, video editing, brand identity. Remote. Available globally.">
+<meta property="og:title" content="Soyela Sky — Digital Creative">
+<meta property="og:description" content="Beautiful brands built for the digital world — website design, social media, video editing and more.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<!-- Accessibility: Skip link -->
+<a class="skip-link" href="#main">Skip to content</a>
+
 <!-- NAV -->
-<nav id="nav">
+<nav id="nav" role="navigation" aria-label="Primary navigation">
   <div class="nav-logo">Soyela <span>Sky</span></div>
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
@@ -21,6 +28,8 @@
   </ul>
   <a href="#contact" class="nav-cta">Get a quote ✨</a>
 </nav>
+
+<main id="main">
 
 <!-- HERO -->
 <section class="hero" id="home">
@@ -37,14 +46,14 @@
     </div>
   </div>
   <div class="hero-right">
-    <div class="hero-img-frame">
+    <div class="hero-img-frame" aria-hidden="true">
       <div class="hero-img-placeholder">
         <div class="circle"></div>
         <p>Your photo here</p>
       </div>
     </div>
-    <div class="hero-tag tag-1"><span class="dot dot-teal"></span>Available for projects</div>
-    <div class="hero-tag tag-2"><span class="dot dot-coral"></span>Working online globally</div>
+    <div class="hero-tag tag-1"><span class="dot dot-teal" aria-hidden="true"></span>Available for projects</div>
+    <div class="hero-tag tag-2"><span class="dot dot-coral" aria-hidden="true"></span>Working online globally</div>
   </div>
 </section>
 
@@ -76,12 +85,12 @@
 <section class="pricing fade-in" id="pricing">
   <p class="section-eyebrow">Pricing</p>
   <h2 class="section-title">Transparent <em>starting prices</em></h2>
-  <div class="pricing-tabs">
-    <button class="tab-btn active" onclick="showTab('social')">Social Media</button>
-    <button class="tab-btn" onclick="showTab('websites')">Websites</button>
-    <button class="tab-btn" onclick="showTab('video')">Video Editing</button>
-    <button class="tab-btn" onclick="showTab('design')">Graphic Design</button>
-    <button class="tab-btn" onclick="showTab('addons')">Add-ons</button>
+  <div class="pricing-tabs" role="tablist" aria-label="Pricing tabs">
+    <button class="tab-btn active" onclick="showTab(event,'social')" role="tab" aria-selected="true">Social Media</button>
+    <button class="tab-btn" onclick="showTab(event,'websites')" role="tab">Websites</button>
+    <button class="tab-btn" onclick="showTab(event,'video')" role="tab">Video Editing</button>
+    <button class="tab-btn" onclick="showTab(event,'design')" role="tab">Graphic Design</button>
+    <button class="tab-btn" onclick="showTab(event,'addons')" role="tab">Add-ons</button>
   </div>
 
   <!-- SOCIAL -->
@@ -367,12 +376,12 @@
     <div><p class="section-eyebrow">Portfolio</p><h2 class="section-title">Recent <em>work</em></h2></div>
     <a href="#contact" class="btn-outline">Start your project</a>
   </div>
-  <div class="portfolio-grid">
-    <div class="port-item p1"><span class="port-placeholder">Your work here</span><span class="port-label">Website Design</span></div>
-    <div class="port-item p2"><span class="port-placeholder">Project</span><span class="port-label">Brand Identity</span></div>
-    <div class="port-item p3"><span class="port-placeholder">Project</span><span class="port-label">Social Media</span></div>
-    <div class="port-item p4"><span class="port-placeholder">Project</span><span class="port-label">Retreat Page</span></div>
-    <div class="port-item p5"><span class="port-placeholder">Project</span><span class="port-label">Graphic Design</span></div>
+  <div class="portfolio-grid gallery" id="gallery">
+    <div class="port-item p1" tabindex="0" role="button" aria-label="Website design — click to view" data-type="image" data-src="assets/images/website-sample-1.jpg" data-caption="Website design for Coastal Retreats"><span class="port-placeholder">Your work here</span><span class="port-label">Website Design</span></div>
+    <div class="port-item p2" tabindex="0" role="button" aria-label="Project — click to view" data-type="image" data-src="assets/images/brand-sample-1.jpg" data-caption="Brand identity project"><span class="port-placeholder">Project</span><span class="port-label">Brand Identity</span></div>
+    <div class="port-item p3" tabindex="0" role="button" aria-label="Social Media work — click to view" data-type="image" data-src="assets/images/social-sample-1.jpg" data-caption="Social media creative"><span class="port-placeholder">Project</span><span class="port-label">Social Media</span></div>
+    <div class="port-item p4" tabindex="0" role="button" aria-label="Retreat page — click to view" data-type="video" data-src="assets/videos/promo-sample.mp4" data-poster="assets/images/promo-sample-poster.jpg" data-caption="Promo video for Summer Retreat"><span class="port-placeholder">Project</span><span class="port-label">Retreat Page</span></div>
+    <div class="port-item p5" tabindex="0" role="button" aria-label="Graphic design — click to view" data-type="embed" data-src="https://player.vimeo.com/video/76979871" data-caption="Graphic design showcase"><span class="port-placeholder">Project</span><span class="port-label">Graphic Design</span></div>
   </div>
 </section>
 
@@ -404,34 +413,36 @@
       <div class="contact-detail"><div class="icon">✨</div><span>Free discovery conversation</span></div>
     </div>
     <div class="contact-form">
-      <div id="form-wrap">
-        <div class="form-row">
-          <div class="form-group"><label>First name</label><input type="text" id="fname" placeholder="Soyela"></div>
-          <div class="form-group"><label>Last name</label><input type="text" id="lname" placeholder="Sky"></div>
+      <form id="contact-form" onsubmit="handleSubmit(event)" novalidate>
+        <div id="form-wrap">
+          <div class="form-row">
+            <div class="form-group"><label for="fname">First name</label><input type="text" id="fname" name="firstName" placeholder="Soyela" required></div>
+            <div class="form-group"><label for="lname">Last name</label><input type="text" id="lname" name="lastName" placeholder="Sky" required></div>
+          </div>
+          <div class="form-group"><label for="email">Email address</label><input type="email" id="email" name="email" placeholder="hello@soyelasky.com" required></div>
+          <div class="form-group"><label for="biz">Business name (optional)</label><input type="text" id="biz" name="businessName" placeholder="Your business"></div>
+          <div class="form-group">
+            <label for="service">What are you interested in?</label>
+            <select id="service" name="interestedIn">
+              <option value="">Select a service or bundle</option>
+              <option value="Social Media Management">Social Media Management</option>
+              <option value="Video Editing">Video Editing</option>
+              <option value="Content Creation">Content Creation</option>
+              <option value="Website Design">Website Design</option>
+              <option value="Graphic Design">Graphic Design</option>
+              <option value="Retreat & Course Pages">Retreat & Course Pages</option>
+              <option value="Logo & Brand Identity">Logo & Brand Identity</option>
+              <option value="Email Marketing">Email Marketing</option>
+              <option value="Starter Bundle">Starter Bundle</option>
+              <option value="Growth Bundle">Growth Bundle</option>
+              <option value="Full Brand Bundle">Full Brand Bundle</option>
+              <option value="Something else / not sure yet">Something else / not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="message">Tell me about your project</label><textarea id="message" name="projectMessage" placeholder="Tell me a little about your business and what you need help with..." required></textarea></div>
+          <button class="form-submit" type="submit">Send my enquiry ✨</button>
         </div>
-        <div class="form-group"><label>Email address</label><input type="email" id="email" placeholder="hello@soyelasky.com"></div>
-        <div class="form-group"><label>Business name (optional)</label><input type="text" id="biz" placeholder="Your business"></div>
-        <div class="form-group">
-          <label>What are you interested in?</label>
-          <select id="service">
-            <option value="">Select a service or bundle</option>
-            <option>Social Media Management</option>
-            <option>Video Editing</option>
-            <option>Content Creation</option>
-            <option>Website Design</option>
-            <option>Graphic Design</option>
-            <option>Retreat & Course Pages</option>
-            <option>Logo & Brand Identity</option>
-            <option>Email Marketing</option>
-            <option>Starter Bundle</option>
-            <option>Growth Bundle</option>
-            <option>Full Brand Bundle</option>
-            <option>Something else / not sure yet</option>
-          </select>
-        </div>
-        <div class="form-group"><label>Tell me about your project</label><textarea id="message" placeholder="Tell me a little about your business and what you need help with..."></textarea></div>
-        <button class="form-submit" onclick="submitForm()">Send my enquiry ✨</button>
-      </div>
+      </form>
       <div class="form-success" id="form-success">
         <div class="big">✨</div>
         <p style="font-weight:500;font-size:16px;margin-bottom:8px;">Thank you! I'll be in touch within 24 hours.</p>
@@ -441,6 +452,13 @@
   </div>
 </section>
 
+<!-- MEDIA MODAL -->
+<div id="media-modal" class="media-modal" aria-hidden="true" role="dialog" aria-label="Portfolio media">
+  <button id="media-close" class="media-close" aria-label="Close">×</button>
+  <div class="media-content" id="media-content"></div>
+  <div class="media-caption" id="media-caption"></div>
+</div>
+
 <!-- FOOTER -->
 <footer>
   <div class="logo">Soyela <span>Sky</span></div>
@@ -448,5 +466,6 @@
 </footer>
 
 <script src="script.js"></script>
+</main>
 </body>
 </html>
